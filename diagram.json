@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "Nguyễn Văn Quốc Thái",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 67.2, "left": 91.24, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": -42, "left": -63.4, "attrs": { "color": "red" } },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir1",
+      "top": -63.2,
+      "left": -160.98,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-buzzer",
+      "id": "bz1",
+      "top": -84,
+      "left": 11.4,
+      "attrs": { "volume": "0.5" }
+    },
+    { "type": "wokwi-slide-switch", "id": "sw1", "top": 42.8, "left": 329.5, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "pir1:OUT", "esp:14", "blue", [ "v0" ] ],
+    [ "pir1:VCC", "esp:5V", "blue", [ "v0" ] ],
+    [ "pir1:GND", "esp:GND.2", "blue", [ "v0" ] ],
+    [ "led1:A", "esp:12", "red", [ "v0" ] ],
+    [ "led1:C", "esp:GND.2", "red", [ "v0" ] ],
+    [ "bz1:2", "esp:27", "purple", [ "v0" ] ],
+    [ "bz1:1", "esp:GND.2", "purple", [ "v0" ] ],
+    [ "sw1:2", "esp:26", "green", [ "v0" ] ],
+    [ "sw1:3", "esp:GND.2", "green", [ "v0" ] ]
+  ],
+  "dependencies": {
+  }
+}
